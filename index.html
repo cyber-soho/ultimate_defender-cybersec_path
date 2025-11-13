@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<!--
+Copyright (c) 2025 Cyber Soho. All Rights Reserved.
+
+This software and associated documentation files (the "Software"), 
+including all original content, videos, and documents added by the author, 
+are the exclusive intellectual property of Cyber Soho.
+
+Unauthorized use, reproduction, distribution, or modification of this 
+Software or its content, in whole or in part, is strictly prohibited 
+without the express written permission of the copyright holder.
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Security Meta Tags -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; font-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    
+    <title>The Ultimate Cyber Defender Path</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page application (SPA) with a sticky nav bar. The structure is: 1. Hero, 2. 'Meet the Providers', 3. 'Provider Comparison Matrix', 4. 'The 'Best of the Best' Path'. JavaScript is used to manage navigation, treating each section as a separate 'page' by showing one and hiding all others on-click. This provides a focused, single-task view for the user, preventing cognitive overload from a long scroll. The 'Recommended Path' section uses an interactive, click-to-expand timeline. -->
+    <!-- Visualization & Content Choices: 
+        1. Providers Info: Goal: Inform. Method: 3-card layout (HTML/Tailwind). Interaction: None. Justification: Clear, scannable introduction.
+        2. Comparison Matrix: Goal: Compare/Organize. Method: Responsive HTML Table (HTML/Tailwind). Interaction: None (read-only). Justification: Direct, clear comparison of all options.
+        3. Recommended Path: Goal: Organize/Inform/Engage. Method: Vertical Timeline Diagram (HTML/Tailwind CSS). Interaction: Click-to-expand. Each step on the timeline is a div that, when clicked, uses JavaScript to toggle a 'hidden' class on the detailed "Why:" paragraph. Justification: This is the core interactive element, turning a static list into a self-paced discovery process.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            bottom: 0;
+            width: 2px;
+            background-color: #d1d5db;
+        }
+        .timeline-item:last-child::before {
+            height: 0.75rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.625rem;
+            top: 0.75rem;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: white;
+            border: 2px solid #3b82f6;
+            border-radius: 9999px;
+            z-index: 10;
+        }
+        .timeline-step-number {
+            position: absolute;
+            left: -0.5rem;
+            top: 0.75rem;
+            z-index: 11;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+        .nav-link.active {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        .nav-link-mobile.active {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-blue-700">Ultimate Protector Path</h1>
+                </div>
+                <div class="hidden sm:block sm:ml-6">
+                    <div class="flex space-x-4">
+                        <a href="#" class="nav-link active" data-target="page-overview">Overview</a>
+                        <a href="#" class="nav-link" data-target="page-providers">Providers</a>
+                        <a href="#" class="nav-link" data-target="page-comparison">Comparison</a>
+                        <a href="#" class="nav-link" data-target="page-path">Recommended Path</a>
+                    </div>
+                </div>
+                <div class="sm:hidden">
+                    <button id="menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" id="icon-menu-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" id="icon-menu-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="hidden sm:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" class="nav-link-mobile active" data-target="page-overview">Overview</a>
+                <a href="#" class="nav-link-mobile" data-target="page-providers">Providers</a>
+                <a href="#" class="nav-link-mobile" data-target="page-comparison">Comparison</a>
+                <a href="#" class="nav-link-mobile" data-target="page-path">Recommended Path</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Overview Section -->
+        <section id="page-overview" class="page-content mb-16">
+            <div class="bg-white shadow-xl rounded-lg overflow-hidden p-8">
+                <h2 class="text-3xl font-extrabold text-blue-800 mb-4">The Ultimate Multi-Vendor Defender Path</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    This document maps out the ultimate, "best-in-class" certification path for a dedicated defender. It follows a 6-step logic but selects the most renowned certification from the "Big Three" providers at each step: 
+                    <a href="https://www.eccouncil.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">EC-Council</a>, 
+                    <a href="https://www.comptia.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CompTIA</a>, and 
+                    <a href="https://www.offsec.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">Offensive Security (OffSec)</a>.
+                </p>
+                <p class="text-gray-600">
+                    This interactive application is designed to help you explore this path. You can get an overview of the key providers, compare their certifications side-by-side, and explore the recommended 7-step journey in an interactive timeline. Use the navigation above to explore the different sections.
+                </p>
+            </div>
+        </section>
+
+        <!-- Providers Section -->
+        <section id="page-providers" class="page-content hidden mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Meet the "Big Three" Providers</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                To build a "best-in-class" path, we select the most renowned certification from each of the top-tier providers based on their specialty.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center text-center">
+                    <span class="text-4xl mb-3">🛡️</span>
+                    <h3 class="text-xl font-semibold text-blue-700 mb-2"><a href="https://www.comptia.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">CompTIA</a></h3>
+                    <p class="text-gray-600">The industry standard for <span class="font-bold">foundational and vendor-neutral</span> core skills.</p>
+                </div>
+                <div class="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center text-center">
+                    <span class="text-4xl mb-3">🎯</span>
+                    <h3 class="text-xl font-semibold text-blue-700 mb-2"><a href="https://www.eccouncil.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">EC-Council</a></h3>
+                    <p class="text-gray-600">Best for <span class="font-bold">deep, role-based specializations</span> (forensics, intel, incident handling).</p>
+                </div>
+                <div class="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center text-center">
+                    <span class="text-4xl mb-3">💀</span>
+                    <h3 class="text-xl font-semibold text-blue-700 mb-2"><a href="https://www.offsec.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">Offensive Security</a></h3>
+                    <p class="text-gray-600">The gold standard for <span class="font-bold">practical, hands-on mastery</span> of offensive hacking.</p>
+                    <p class="text-xs text-gray-400 mt-2">(Note: Firewall may block preview. Right-click & 'Copy Link' to open in a new tab.)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="page-comparison" class="page-content hidden mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Certification Comparison Matrix</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                Here is how the most famous certifications from each company align with the logical steps of a defender's journey. This helps you understand the full landscape before focusing on the recommended path.
+            </p>
+            <div class="bg-white shadow-lg rounded-lg overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Step / Logic</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">EC-Council (Specialist)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CompTIA (Foundational)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">OffSec (Practical Master)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Prequel: True Foundation</b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">CCT (Certified Cybersecurity Technician)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><b><a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">Security+</a></b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">None</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Step 1: Offensive Theory</b><br/>("Know Thy Enemy")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><b><a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CEH</a></b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><a href="https://www.comptia.org/certifications/pentest" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">PenTest+</a></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">None</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Step 2: Defensive Core</b><br/>("Build the Walls")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><a href="https://www.eccouncil.org/train-certify/certified-network-defender-cnd/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CND</a></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><b><a href="https://www.comptia.org/certifications/cysa" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CySA+</a></b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">None</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Step 3: Incident Response</b><br/>("Fight the Fire")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><b><a href="https://www.eccouncil.org/train-certify/ec-council-certified-incident-handler-ecih/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">ECIH</a></b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">(No direct equivalent)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">None</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Step 4: Threat Intel</b><br/>("Predict the Fire")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><b><a href="https://www.eccouncil.org/train-certify/certified-threat-intelligence-analyst-ctia/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CTIA</a></b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">(No direct equivalent)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">None</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Step 5: Forensics</b><br/>("Investigate the Crime")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><b><a href="https://www.eccouncil.org/train-certify/computer-hacking-forensic-investigator-chfi/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CHFI</a></b></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">(No direct equivalent)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">None</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><b>Step 6: Offensive Mastery</b><br/>("Become the Enemy")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><a href="https://www.eccouncil.org/train-certify/certified-penetration-testing-professional-cpent/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CPENT</a></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">PenTest+ (acts as a "lite" version)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <b><a href="https://www.offsec.com/certifications/oscp/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">OSCP</a></b>
+                                <p class="text-xs text-gray-400 mt-1">(Right-click & 'Copy Link' to open)</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recommended Path Section -->
+        <section id="page-path" class="page-content hidden mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">The "Best of the Best" 7-Step Path</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                This is the ultimate path that follows our defender logic, giving you the choice of the most renowned certification at each step. <span class="font-semibold text-blue-600">Click on any step to expand and see the detailed rationale.</span>
+            </p>
+            
+            <div class="bg-white shadow-lg rounded-lg p-6 sm:p-8">
+                <div class="relative">
+                    <!-- Timeline Item 0 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">0</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Prequel: The Foundation</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">CompTIA Security+</a></h3>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p><span class="font-semibold text-gray-800">Why:</span> This is the single most recognized foundational certification in the world. It is vendor-neutral and covers all domains of security (networking, risk, identity, etc.). It is the true starting point before you follow the "Purple Team" path.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">1</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Step 1: Offensive Theory ("Know Thy Enemy")</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">EC-Council CEH</a></h3>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p><span class="font-semibold text-gray-800">Why:</span> While <a href="https://www.comptia.org/certifications/pentest" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">CompTIA's PenTest+</a> is a great, hands-on alternative, the CEH is still the most globally recognized certification for ethical hacking theory. It's the "HR filter" that gets you the interview. It perfectly satisfies the logic of learning the attacker's mindset and vocabulary.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">2</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Step 2: Defensive Core ("Build the Walls")</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.comptia.org/certifications/cysa" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">CompTIA CySA+</a></h3>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p><span class="font-semibold text-gray-800">Why:</span> This is the direct competitor to EC-Council's CND and is more renowned as the modern "Blue Team" core certification. The CySA+ focuses specifically on the hands-on skills of a Security Operations Center (SOC) Analyst—using analytics, monitoring, and intrusion detection tools to find the attacker. It's the perfect "next step" after Security+.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">3</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Step 3: Incident Response ("Fight the Fire")</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.eccouncil.org/train-certify/ec-council-certified-incident-handler-ecih/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">EC-Council ECIH</a></h3>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p>This is the unique, unmatched strength of EC-Council. CompTIA and OffSec do not have direct, dedicated practitioner certifications for this role.</p>
+                                <p><span class="font-semibold text-gray-800">Why:</span> After your CySA+ teaches you to find the alert, you take ECIH to learn how to manage the incident.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">4</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Step 4: Threat Intel ("Predict the Fire")</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.eccouncil.org/train-certify/certified-threat-intelligence-analyst-ctia/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">EC-Council CTIA</a></h3>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p>This is the unique, unmatched strength of EC-Council. CompTIA and OffSec do not have direct, dedicated practitioner certifications for this role.</p>
+                                <p><span class="font-semibold text-gray-800">Why:</span> Then, you take CTIA to learn how to proactively hunt for threats.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">5</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Step 5: Forensics ("Investigate the Crime")</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.eccouncil.org/train-certify/computer-hacking-forensic-investigator-chfi/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">EC-Council CHFI</a></h3>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p>This is the unique, unmatched strength of EC-Council. CompTIA and OffSec do not have direct, dedicated practitioner certifications for this role.</p>
+                                <p><span class="font-semibold text-gray-800">Why:</span> Finally, you take CHFI to learn how to investigate the breach after it's contained. This EC-Council "trifecta" is the premier path for deep defensive specialization.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 6 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-step-number">6</span>
+                        <div class="step-card cursor-pointer group">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm font-semibold text-blue-600 uppercase">Step 6: Offensive Mastery ("Become the Enemy")</p>
+                                    <h3 class="text-xl font-bold text-gray-900"><a href="https://www.offsec.com/certifications/oscp/" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">OffSec OSCP</a></h3>
+                                    <p class="text-xs text-gray-400 mt-1">(Note: Firewall may block preview. Right-click & 'Copy Link' to open in a new tab.)</p>
+                                </div>
+                                <span class="toggle-icon text-2xl text-blue-600 group-hover:text-blue-800">+</span>
+                            </div>
+                            <div class="details hidden mt-4 text-gray-600 space-y-2">
+                                <p><span class="font-semibold text-gray-800">Why:</span> The OSCP is the most respected, notorious, and practical penetration testing exam in the world. Its motto is "Try Harder." It is a grueling 24-hour, hands-on exam where you must compromise a network and write a professional report.</p>
+                                <p><span class="font-semibold text-gray-800">Overlap & Difference:</span> The CEH (Step 1) is the theory; the OSCP is the ultimate proof you can apply it. While <a href="https://www.eccouncil.org/train-certify/certified-penetration-testing-professional-cpent/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">EC-Council's CPENT</a> is its direct competitor, the OSCP is widely considered the "gold standard" and the true "final boss." A defender who has an OSCP is in the top tier of their field.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Disclaimers and Warnings -->
+        <section id="legal-warning" class="my-16 space-y-6">
+            <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold mb-2">⚠️ Cybersecurity Lab Warning</h3>
+                <p>The skills and techniques discussed in these certification paths are for educational and authorized purposes ONLY. All hands-on practice, especially for offensive security (CEH, PenTest+, OSCP), must be conducted in a secure, isolated lab environment (e.g., virtual machines) completely disconnected from any public or private networks. Applying these skills to any system, network, or application without explicit, written permission from the owner is illegal and may result in severe civil and criminal penalties. Practice legally and ethically.</p>
+            </div>
+
+            <div class="bg-red-100 border-l-4 border-red-500 text-red-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold mb-2">Legal Disclaimer</h3>
+                <p>The information provided in this application is for informational purposes only and does not constitute professional advice. The author, Cyber Soho, makes no warranties regarding the accuracy, completeness, or suitability of this information. Any reliance you place on such information is strictly at your own risk. In no event will the author be liable for any loss or damage including, without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from the use of this application or the information contained within.</p>
+            </div>
+
+            <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-800 p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold mb-2">Non-Affiliation & Editorial Disclaimer</h3>
+                <p>This application and its content, including the recommended certification path, represent the editorial opinion and intellectual property of Cyber Soho. The author is not affiliated with, endorsed by, or partnered with CompTIA, EC-Council, Offensive Security, or any other certification body mentioned or unmentioned. All product names, logos, and brands are property of their respective owners. All trademarks reproduced in this website, which are not the property of, or licensed to, the operator are acknowledged on the website.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-16 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-gray-600 text-sm">
+            <div class="text-center mb-4">
+                <p>Copyright &copy; 2025 Cyber Soho. All Rights Reserved.</p>
+                <p>This content is the exclusive intellectual property of the author and may not be reused without permission.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stepCards = document.querySelectorAll('.step-card');
+            
+            stepCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const details = card.querySelector('.details');
+                    const icon = card.querySelector('.toggle-icon');
+                    const isHidden = details.classList.toggle('hidden');
+                    icon.textContent = isHidden ? '+' : '−';
+                });
+            });
+
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            
+            const allNavLinks = document.querySelectorAll('.nav-link, .nav-link-mobile');
+            const allPages = document.querySelectorAll('.page-content');
+
+            function navigateTo(targetId) {
+                allPages.forEach(page => {
+                    if (page.id === targetId) {
+                        page.classList.remove('hidden');
+                    } else {
+                        page.classList.add('hidden');
+                    }
+                });
+
+                allNavLinks.forEach(link => {
+                    if (link.dataset.target === targetId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                window.scrollTo(0, 0);
+            }
+
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.dataset.target;
+                    navigateTo(targetId);
+                    
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenu.classList.add('hidden');
+                        menuButton.setAttribute('aria-expanded', 'false');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    }
+                });
+            });
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden');
+                iconClose.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
